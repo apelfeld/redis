@@ -3581,6 +3581,10 @@ static void repl(void) {
             int is_sensitive = isSensitiveCommand(argc - skipargs, argv + skipargs);
             if (history) linenoiseHistoryAdd(line, is_sensitive);
             if (!is_sensitive && historyfile) linenoiseHistorySave(historyfile);
+            
+            if (strcasecmp(argv[0], "del") == 0) {
+                usleep(500 * 1000); // sleep 0.5s = 500k usec
+            }
 
             if (strcasecmp(argv[0],"quit") == 0 ||
                 strcasecmp(argv[0],"exit") == 0)
