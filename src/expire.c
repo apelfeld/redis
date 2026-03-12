@@ -117,6 +117,8 @@ void expireScanCallback(void *privdata, const dictEntry *de, dictEntryLink plink
     expireScanData *data = privdata;
     long long ttl  = kvobjGetExpire(kv) - data->now;
     if (activeExpireCycleTryExpire(data->db, kv, data->now)) {
+        char *key = kvobjGetKey(kv);
+        serverLog(LOG_INFO, "Key %s is expired", key);
         data->expired++;
     }
     if (ttl > 0) {
